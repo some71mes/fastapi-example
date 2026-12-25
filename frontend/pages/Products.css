@@ -1,0 +1,124 @@
+/* Страницы товаров и заказов */
+.products-page { padding: 0 16px 48px; }
+
+.products-page header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.products-page header span { margin-right: 8px; font-size: 14px; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.toolbar input { flex: 1 1 220px; max-width: 320px; }
+.toolbar label { font-size: 14px; color: var(--ink-subtle); }
+
+/* кнопка добавления заказа */
+.products-page > button { display: block; margin: 0 auto 24px; }
+
+/* главные кнопки */
+.products-page > button,
+.toolbar button,
+.product-form > button:last-of-type {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.products-page > button:hover,
+.toolbar button:hover,
+.product-form > button:last-of-type:hover { background: var(--primary-hover); }
+
+/* кнопка под карточкой товара */
+.products-page > div:has(> .product-card) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 960px;
+  margin: 0 auto 16px;
+}
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+  margin: 24px auto 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+}
+
+.product-form > button:first-of-type:not(:last-of-type) { align-self: flex-start; }
+
+.product-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--ink-subtle);
+}
+
+.product-form input,
+.product-form select,
+.product-form textarea { width: 100%; min-width: 0; }
+
+.product-form img {
+  align-self: center;
+  max-width: 300px;
+  max-height: 200px;
+  object-fit: contain;
+}
+
+/* строка товара в заказе */
+.product-form > div:not(.overlay) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px auto;
+  gap: 8px;
+}
+
+.order-card {
+  max-width: 720px;
+  margin: 0 auto 16px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+}
+
+.order-card p { margin-bottom: 4px; }
+.order-card button { margin: 12px 8px 0 0; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 40%);
+}
+
+.message {
+  width: min(360px, 100% - 32px);
+  padding: 24px;
+  background: var(--surface);
+  border-radius: 12px;
+}
+
+.message h2 { margin: 0 0 12px; font-size: 22px; }
+.message p { margin-bottom: 16px; }
+.message button { min-width: 80px; margin-right: 8px; }

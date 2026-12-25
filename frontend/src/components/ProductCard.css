@@ -1,0 +1,98 @@
+/* Карточка товара */
+.product-card {
+  display: grid;
+  grid-template-columns: 200px 1fr 160px;
+  gap: 24px;
+  margin-bottom: 16px;
+  padding: 24px;
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  text-align: left;
+}
+
+.product-card:hover {
+  background: var(--surface-2);
+  border-color: var(--hairline-strong);
+}
+
+#photo,
+#discount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+}
+
+#photo {
+  overflow: hidden;
+  background: var(--surface-3);
+}
+
+#photo img {
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+}
+
+#info p {
+  margin-bottom: 4px;
+  color: var(--ink-subtle);
+  font-size: 14px;
+}
+
+#info p:first-child {
+  margin-bottom: 12px;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+}
+
+/* цена со скидкой: старая красная и зачёркнутая, итоговая чёрная на белом */
+#info p:has(> s) {
+  width: fit-content;
+  padding: 2px 8px;
+  color: #000000;
+  background: #ffffff;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+#info s {
+  color: #d32f2f;
+  font-weight: 400;
+}
+
+#discount {
+  padding: 12px;
+  color: var(--ink-subtle);
+  font-size: 14px;
+  text-align: center;
+}
+
+#discount p:last-child {
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+}
+
+/* скидка больше 15% (требование задания) */
+.product-card.big-discount {
+  background: #2e8b57;
+}
+
+.big-discount #info p:not(:has(> s)),
+.big-discount #discount,
+.big-discount #discount p {
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .product-card { grid-template-columns: 1fr; }
+}

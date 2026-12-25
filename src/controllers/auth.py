@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from passlib.context import CryptContext
 
 from db import getConnection
@@ -6,7 +6,7 @@ from pydantic import BaseModel
 from jose import jwt
 from datetime import datetime, timedelta
 
-router = APIRouter(prefix="/auth", tags=["auth"])
+router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 cont = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
@@ -22,6 +22,7 @@ class LoginResponse(BaseModel):
   name: str
   patronymic: str
   token: str
+  role: int
 
 @router.post("/", response_model=LoginResponse)
 async def login(body: LoginRequest):
@@ -35,14 +36,17 @@ def checkPass(body: LoginRequest):
   conn = getConnection()
   try:
     cursor = conn.cursor(as_dict=True)
-    cursor.execute(f"select login, pass, surname, name, patronymic from users where login = %s", body.login)
+    cursor.execute(f"select login, pass, surname, name, patronymic, role_id from users where login = %s", body.login)
     user = cursor.fetchone()
-    if cont.verify(body.password, user["pass"]):
+    if not user or not cont.verify(body.password, user["pass"]):
+      raise HTTPException(401, "Неверный логин или пароль. Проверьте данные и повторите.")
+    else:
       return LoginResponse(
         surname=user["surname"], 
         name=user["name"], 
         patronymic=user["patronymic"],
-        token=createToken(user["login"])
+        token=createToken(user["login"]),
+        role=user["role_id"]
       )
   finally:
     conn.close()
@@ -59,14 +63,12 @@ def checkToken(token: str):
   try:
     cursor = conn.cursor(as_dict=True)
     cursor.execute(f"""
-    select login, roles.name 
-    from users 
-    join roles on roles.id=users.role_id 
+    select role_id
+    from users
     where login = %s
     """, login)
     return cursor.fetchone()
   finally:
     conn.close()
-
 
 

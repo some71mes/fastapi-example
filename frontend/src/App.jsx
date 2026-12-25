@@ -1,10 +1,11 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import Login from './pages/Login'
-import Products from './pages/Products'
+import Login from '../pages/Login'
+import Products from '../pages/Products'
+import Orders from '../pages/Orders'
 
 function PrivateRoute({ children }) {
   const token = localStorage.getItem('token')
-  return token ? children : <Navigate to="/login" />
+  return token || localStorage.getItem('role') === 'guest' ? children : <Navigate to="/login" />
 }
 
 export default function App() {
@@ -17,6 +18,14 @@ export default function App() {
           element={
             <PrivateRoute>
               <Products />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/orders"
+          element={
+            <PrivateRoute>
+              <Orders />
             </PrivateRoute>
           }
         />
